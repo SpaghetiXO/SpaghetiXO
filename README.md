@@ -6,12 +6,12 @@
 
 ### On the menu
 
-| | |
-| --- | --- |
-| **Starters** | Little Python scripts that save me ten minutes and took me two hours |
-| **Mains** | Mac apps, web apps, and tools for DJs |
-| **Sides** | Loud speakers, rekordbox, too many open tabs |
-| **Dessert** | Pages that move for no reason, like this one |
+<table>
+  <tr><td><b>Starters</b></td><td>Little Python scripts that save me ten minutes and took me two hours</td></tr>
+  <tr><td><b>Mains</b></td><td>Mac apps, web apps, and tools for DJs</td></tr>
+  <tr><td><b>Sides</b></td><td>Loud speakers, rekordbox, too many open tabs</td></tr>
+  <tr><td><b>Dessert</b></td><td>Pages that move for no reason, like this one</td></tr>
+</table>
 
 Most of the kitchen is private. Every now and then a dish makes it out here.
 
