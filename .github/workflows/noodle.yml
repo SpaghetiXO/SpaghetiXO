@@ -1,0 +1,41 @@
+name: noodle
+
+# Draws the contribution calendar as a snake game, except the snake is a noodle
+# and the squares are sauce. The SVGs go to the "output" branch, where README.md
+# reads them.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noodle
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Busier days are redder: brighter on dark, deeper on light.
+      - name: Cook the noodle
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/noodle-dark.svg?color_snake=#f0bd5a&color_dots=#1c1518,#5e1a14,#94261a,#c8321f,#ff6a3d
+            dist/noodle-light.svg?color_snake=#e0a030&color_dots=#f1ebe4,#f7bfa6,#ee8059,#c8321f,#7d1710
+
+      - name: Serve it on the output branch
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+          commit_message: Fresh noodle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
